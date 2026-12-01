@@ -26,6 +26,7 @@ SCRIPT = [
     "E o melhor: o preço exato pra manter a margem de hoje. Ano a ano, até 2032.",
     "Não espere a reforma chegar pra descobrir.",
     "Faça o diagnóstico Radar Aramatti, em aramatti ponto com ponto bê érre. Leva cerca de três minutos, e sem documentos.",
+    "Entre em contato pelo Instagram ou WhatsApp para ter acesso ao nosso acompanhamento da Reforma Tributária.",
 ]
 
 if hasattr(ec, "SSL_CTX") and os.path.exists("/root/.ccr/ca-bundle.crt"):

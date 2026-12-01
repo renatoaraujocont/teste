@@ -34,6 +34,7 @@ class Timeline:
         T["I"] = a("espere") - 0.30            # não espere
         T["Iout"] = T["I"] - 0.05
         T["J"] = a("faça") - 0.22              # chamada final
+        T["K"] = a("entre") - 0.30             # contato: Instagram / WhatsApp
 
     def at(self, word, n=1):
         return self.words[self._idx[word.lower()][n - 1]][0]
@@ -70,6 +71,8 @@ class Timeline:
             (T["J"] - 0.05, "whoosh", 0.6), (T["J"] + 0.25, "shimmer", 0.45),
             (a("aramatti", 3) - 0.05, "pop", 0.6),
             (a("três") - 0.1, "pop_lo", 0.45), (a("documentos") - 0.05, "pop_lo", 0.45),
+            (T["K"] + 0.05, "whoosh", 0.55), (a("instagram") - 0.08, "pop", 0.55),
+            (a("whatsapp") - 0.08, "pop", 0.55), (a("acompanhamento") - 0.05, "shimmer", 0.45),
         ]
         return sorted(ev)
 

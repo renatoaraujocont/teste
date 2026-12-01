@@ -932,6 +932,88 @@ def scene_cta(c, t):
 
 
 @lru_cache(None)
+def insta_icon(s=116):
+    ss = 4
+    S = s * ss
+    out = fill_from(rr_mask(s, s, int(s * 0.28)), "goldfill")
+    m = Image.new("L", (S, S), 0)
+    d = ImageDraw.Draw(m)
+    pad, w = S * 0.2, int(S * 0.075)
+    d.rounded_rectangle([pad, pad, S - pad, S - pad], radius=S * 0.17, outline=255, width=w)
+    c, r = S / 2, S * 0.15
+    d.ellipse([c - r, c - r, c + r, c + r], outline=255, width=w)
+    rd, cx, cy = S * 0.04, S * 0.67, S * 0.33
+    d.ellipse([cx - rd, cy - rd, cx + rd, cy + rd], fill=255)
+    out.alpha_composite(fill_from(m.resize((s, s), Image.LANCZOS), "esp"))
+    return out
+
+
+@lru_cache(None)
+def whats_icon(s=116):
+    ss = 4
+    S = s * ss
+    out = fill_from(rr_mask(s, s, int(s * 0.28)), "goldfill")
+    m = Image.new("L", (S, S), 0)
+    d = ImageDraw.Draw(m)
+    c, R, w = S / 2, S * 0.30, int(S * 0.07)
+    d.ellipse([c - R, c - R, c + R, c + R], outline=255, width=w)
+    d.polygon([(c - R * 0.86, c + R * 0.36), (c - R * 1.08, c + R * 1.08), (c - R * 0.36, c + R * 0.86)], fill=255)
+    r2 = R * 0.50
+    d.arc([c - r2, c - r2, c + r2, c + r2], start=55, end=215, fill=255, width=int(S * 0.08))
+    for ang in (55, 215):
+        ex, ey = c + r2 * math.cos(math.radians(ang)), c + r2 * math.sin(math.radians(ang))
+        re = S * 0.065
+        d.ellipse([ex - re, ey - re, ex + re, ey + re], fill=255)
+    out.alpha_composite(fill_from(m.resize((s, s), Image.LANCZOS), "esp"))
+    return out
+
+
+@lru_cache(None)
+def contact_btn(kind, label, value, w=880, h=184):
+    base = panel(w, h, 46).copy()
+    isz = 116
+    ic = insta_icon(isz) if kind == "ig" else whats_icon(isz)
+    base.alpha_composite(ic, (70 + 36, 70 + (h - isz) // 2))
+    lab = text_img(label, "Bold", 30, "goldd", 5)
+    val = text_img(value, "ExtraBold", 60, "esp")
+    x = 70 + 36 + isz + 34
+    top = 70 + (h - (lab.height + 14 + val.height)) // 2
+    base.alpha_composite(lab, (x, top))
+    base.alpha_composite(val, (x, top + lab.height + 14))
+    return base
+
+
+def scene_contact(c, t):
+    a, T = TL.at, TL.T
+    k = T["K"]
+    p = e_out(prog(t, k + 0.1, 0.5))
+    put(c, logo_feather(), 540, 330 + (1 - p) * 30, scale=0.40 * (1 + 0.012 * math.sin(t * 1.5)), alpha=p)
+    te = a("entre") - 0.05
+    if t >= te:
+        pp = prog(t, te, 0.3)
+        put(c, text_img("ENTRE EM CONTATO", "ExtraBold", 96, "esp"), 540, 690, scale=lerp(1.3, 1, e_out(pp)), alpha=clamp(pp * 3))
+    for word, kind, lab, val, y in (("instagram", "ig", "INSTAGRAM", "@aramattisolucoes", 895),
+                                    ("whatsapp", "wa", "WHATSAPP", "(67) 99664-6220", 1105)):
+        tw = a(word) - 0.08
+        if t >= tw:
+            pp = prog(t, tw, 0.35)
+            pulse = 1 + 0.016 * math.sin((t - tw) * 4.5 + (0 if kind == "ig" else 1.6))
+            dx = (1 - e_out(pp)) * (-260 if kind == "ig" else 260)
+            put(c, contact_btn(kind, lab, val), 540 + dx, y, scale=lerp(0.7, 1, e_back(pp)) * pulse, alpha=clamp(pp * 3))
+    tp = a("para") - 0.05
+    if t >= tp:
+        pp = e_out(prog(t, tp, 0.35))
+        put(c, text_img("para ter acesso ao nosso", "SemiBold", 54, "soft"), 540, 1320 + (1 - pp) * 30, alpha=pp)
+    tac = a("acompanhamento") - 0.05
+    if t >= tac:
+        pp = prog(t, tac, 0.4)
+        put(c, text_img("ACOMPANHAMENTO DA", "Black", 70, "gold", 2, 0, CREAM, 6), 540, 1425, scale=lerp(1.25, 1, e_out(pp)), alpha=clamp(pp * 3))
+        pp2 = prog(t, a("reforma", 3) - 0.05, 0.4)
+        put(c, text_img("REFORMA TRIBUTÁRIA", "Black", 70, "gold", 2, 0, CREAM, 6), 540, 1520, scale=lerp(1.25, 1, e_out(pp2)), alpha=clamp(pp2 * 3))
+    put(c, text_img("aramatti.com.br", "Bold", 42, "goldd", 2), 540, 1745, alpha=p)
+
+
+@lru_cache(None)
 def ring_img():
     s = 900
     ss = 2
@@ -941,7 +1023,14 @@ def ring_img():
     return fill_from(m, GOLD)
 
 
-def transform_layer(layer, scale=1.0, dx=0, dy=0, alpha=1.0, blur_x=0):
+def transform_layer(layer, scale=1.0, dx=0, dy=0, alpha=1.0, blur_x=0, blur_y=0):
+    if blur_y > 1:
+        arr = np.asarray(layer).astype(np.float32)
+        n = 6
+        acc = np.zeros_like(arr)
+        for k in range(n):
+            acc += np.roll(arr, int(blur_y * k / n), axis=0)
+        layer = Image.fromarray((acc / n).astype(np.uint8), "RGBA")
     if blur_x > 1:
         arr = np.asarray(layer).astype(np.float32)
         n = 6
@@ -1018,11 +1107,21 @@ def frame(i):
             R = 1200 * p2
             ImageDraw.Draw(m).ellipse([540 - R, 960 - R, 540 + R, 960 + R], fill=255)
             nb = draw_bg(t)
-            scene_cta(nb, t)
+            k = T["K"]
+            if t < k + 0.45:
+                po = prog(t, k, 0.4)
+                if po > 0:
+                    nb.alpha_composite(transform_layer(layer(scene_cta), dy=-e_in(po) * 700, alpha=1 - po, blur_y=50 * math.sin(po * math.pi)))
+                else:
+                    scene_cta(nb, t)
+            if t >= k + 0.05:
+                pi_ = prog(t, k + 0.05, 0.45)
+                L2 = layer(scene_contact)
+                nb.alpha_composite(transform_layer(L2, dy=(1 - e_out(pi_)) * 700, alpha=clamp(pi_ * 2), blur_y=50 * math.sin(pi_ * math.pi)) if pi_ < 1 else L2)
             c.paste(nb, (0, 0), m)
 
     # luz que atravessa na revelação da marca e no final
-    for ts_ in (T["D"] + 0.45, a("exato") + 0.5, T["J"] + 0.5):
+    for ts_ in (T["D"] + 0.45, a("exato") + 0.5, T["J"] + 0.5, a("acompanhamento") + 0.15):
         ps = prog(t, ts_, 0.7)
         if 0 < ps < 1:
             sw = light_sweep()
@@ -1041,7 +1140,7 @@ def frame(i):
     # punch-in nos tempos fortes
     punch = 0
     for tp in (a("em 2027") + 0.05, a("ibs"), a("cbs"), a("existir"), a("fechar") + 0.1, T["D"], a("crédito"), a("imposto"),
-               a("margem", 2), a("exato"), a("não", 2), a("aramatti", 3)):
+               a("margem", 2), a("exato"), a("não", 2), a("aramatti", 3), a("instagram"), a("whatsapp")):
         punch = max(punch, bump(t, tp))
     out = c.convert("RGB")
     if punch > 0:
