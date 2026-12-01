@@ -1,0 +1,6 @@
+# Mídia com material da ARAMATTI/ReTri (logo, tela do app, gravação): fica só local
+video/ARAMATTI_reforma_viral.mp4
+video/capa.jpg
+video/assets/*.jpg
+video/assets/*.png
+__pycache__/
