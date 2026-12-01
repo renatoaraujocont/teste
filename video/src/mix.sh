@@ -3,8 +3,9 @@
 # Uso: src/mix.sh <build_dir> <saida.mp4>
 set -euo pipefail
 B="$1"; OUT="$2"
+VOZ="$B/narration.wav"; [ -f "$VOZ" ] || VOZ="$B/narration.mp3"
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$B/video_noaudio.mp4")
-ffmpeg -v error -y -i "$B/video_noaudio.mp4" -i "$B/narration.mp3" -i "$B/music.wav" -i "$B/sfx.wav" -filter_complex "
+ffmpeg -v error -y -i "$B/video_noaudio.mp4" -i "$VOZ" -i "$B/music.wav" -i "$B/sfx.wav" -filter_complex "
 [1:a]aresample=44100,aformat=channel_layouts=stereo,adelay=300|300,highpass=f=70,
  equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1.2:g=2.5,equalizer=f=9500:t=q:w=1:g=1.5,
  acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=2,asplit=2[vo][vosc];

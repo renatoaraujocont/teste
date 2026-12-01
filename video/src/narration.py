@@ -11,6 +11,10 @@ VOICE = "pt-BR-ThalitaMultilingualNeural"
 RATE = "+7%"
 PITCH = "+0Hz"
 
+# Pronúncia: tônica na primeira sílaba ("Á-ra-ma-tti"), sem ênfase no "ti" final.
+# O acento só existe no texto enviado à voz; na tela continua "ARAMATTI".
+PRONUNCIA = {"Aramatti": "Áramatti", "aramatti": "Áramatti"}
+
 # Roteiro (cada linha vira uma frase; reticências criam pausas naturais)
 SCRIPT = [
     "Em 2027, a sua margem pode encolher... e você nem vai perceber.",
@@ -31,6 +35,8 @@ if hasattr(ec, "SSL_CTX") and os.path.exists("/root/.ccr/ca-bundle.crt"):
 async def main(out):
     os.makedirs(out, exist_ok=True)
     text = " ".join(SCRIPT)
+    for escrito, falado in PRONUNCIA.items():
+        text = text.replace(escrito, falado)
     kw = dict(rate=RATE, pitch=PITCH, boundary="WordBoundary")
     if os.environ.get("HTTPS_PROXY"):
         kw["proxy"] = os.environ["HTTPS_PROXY"]

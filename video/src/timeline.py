@@ -4,6 +4,7 @@ import os
 
 W, H, FPS = 1080, 1920, 30
 VO = 0.30  # a narração entra 0,3 s depois do primeiro quadro
+ALIASES = {"áramatti": "aramatti"}  # grafia usada só para a pronúncia da voz
 
 
 class Timeline:
@@ -12,7 +13,8 @@ class Timeline:
         self.words = [(w["t"] + VO, w["d"], w["w"]) for w in raw]
         self._idx = {}
         for i, (_, _, w) in enumerate(self.words):
-            self._idx.setdefault(w.lower(), []).append(i)
+            key = ALIASES.get(w.lower(), w.lower())
+            self._idx.setdefault(key, []).append(i)
         self.vo_end = self.words[-1][0] + self.words[-1][1]
         self.dur = round((self.vo_end + 1.9) * FPS) / FPS
 
