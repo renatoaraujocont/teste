@@ -1,6 +1,6 @@
 # Vídeo viral ARAMATTI — Precificação na Reforma (ReTri)
 
-**Arquivo final:** `ARAMATTI_reforma_viral.mp4`: vertical 1080×1920 (Reels/TikTok/Shorts), 30 fps, 50,7 s, áudio em −14 LUFS.
+**Arquivo final:** `ARAMATTI_reforma_viral.mp4`: vertical 1080×1920 (Reels/TikTok/Shorts), 30 fps, 50,6 s, áudio em −14 LUFS.
 **Capa sugerida:** `capa.jpg`
 
 ## Roteiro (narração)
@@ -17,7 +17,7 @@ Voz feminina neural pt-BR (`pt-BR-ThalitaMultilingualNeural`, +7% de velocidade)
 9. Faça o diagnóstico Radar Aramatti, em aramatti.com.br. Leva cerca de três minutos, e sem documentos.
 10. Entre em contato pelo Instagram ou WhatsApp para ter acesso ao nosso acompanhamento da Reforma Tributária.
 
-Pronúncia: "Á-ra-ma-tti", com tônica na primeira sílaba. O acento existe só no texto enviado à voz.
+Pronúncia: "Ara - Matti", lido como duas palavras (Á-ra MÁ-tti). A grafia "Ara Mátti" existe só no texto enviado à voz.
 
 ## Edição
 | Tempo | Cena |
@@ -29,7 +29,7 @@ Pronúncia: "Á-ra-ma-tti", com tônica na primeira sílaba. O acento existe só
 | 16–33 s | Gravação do simulador com zooms, destaques dourados, números animados e legendas palavra a palavra |
 | 33–35 s | "Não espere a Reforma chegar" (relógio animado) |
 | 35–43 s | Cortina dourada e chamada final: Radar Aramatti, aramatti.com.br |
-| 43–50,7 s | Contato: Instagram @aramattisolucoes e WhatsApp (67) 99664-6220, para o acompanhamento da Reforma Tributária |
+| 43–50,6 s | Contato: Instagram @aramattisolucoes e WhatsApp (67) 99664-6220, para o acompanhamento da Reforma Tributária |
 
 Paleta da ARAMATTI, **sem azul-escuro**: creme/champanhe, degradês dourados (#8f5f10 → #c99a2e → #f6dc8a), texto em marrom café (#2e2012) e vermelho #a3271a só para perdas.
 O logo usa a imagem enviada, com o nome trocado de azul-escuro para marrom café (`assets/logo_espresso.png`).

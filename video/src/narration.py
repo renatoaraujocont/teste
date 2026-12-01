@@ -11,9 +11,9 @@ VOICE = "pt-BR-ThalitaMultilingualNeural"
 RATE = "+7%"
 PITCH = "+0Hz"
 
-# Pronúncia: tônica na primeira sílaba ("Á-ra-ma-tti"), sem ênfase no "ti" final.
-# O acento só existe no texto enviado à voz; na tela continua "ARAMATTI".
-PRONUNCIA = {"Aramatti": "Áramatti", "aramatti": "Áramatti"}
+# Pronúncia: "Ara - Matti", lido como duas palavras (Á-ra MÁ-tti), sem ênfase no "ti" final.
+# A grafia só existe no texto enviado à voz; na tela continua "ARAMATTI".
+PRONUNCIA = {"Aramatti": "Ara Mátti", "aramatti": "Ara Mátti"}
 
 # Roteiro (cada linha vira uma frase; reticências criam pausas naturais)
 SCRIPT = [

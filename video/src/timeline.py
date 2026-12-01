@@ -4,7 +4,7 @@ import os
 
 W, H, FPS = 1080, 1920, 30
 VO = 0.30  # a narração entra 0,3 s depois do primeiro quadro
-ALIASES = {"áramatti": "aramatti"}  # grafia usada só para a pronúncia da voz
+ALIASES = {"ara": "aramatti", "áramatti": "aramatti"}  # grafias usadas só para a pronúncia da voz
 
 
 class Timeline:
